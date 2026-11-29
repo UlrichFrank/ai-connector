@@ -1,0 +1,26 @@
+# ai-connector's entry in Hatchery, the app catalog. Hatchery reads this file, the description (descriptionFile), the
+# screenshots and the favicon from the default branch: on "Sync now", from CI and every hour when there is a new
+# commit. Paths are relative to the repository root.
+slug: ai-connector
+name: ai-connector
+tagline: One server for AI on your own machines — workers run the models, your apps reach them through an OpenAI-compatible API.
+descriptionFile: docs/hatchery.md
+screenshots:
+  - {path: docs/screens/overview.png, caption: "Console overview — the connected workers and the queue of every worker, live"}
+  - {path: docs/screens/models.png, caption: "Every model the workers offer, by kind and backend, and where it can run"}
+  - {path: docs/screens/clients.png, caption: "Client tokens for applications, with ready-to-copy OpenAI API snippets"}
+  - {path: docs/screens/embeddings.png, caption: "The mlxlab app — comparing texts with the embedder on a worker"}
+favicon: console/public/favicon.svg
+owner: {email: philipp.arndt@vector.com, name: Philipp Arndt}
+maintainers:
+  - {email: ulrich.frank@vector.com, name: Ulrich Frank}
+team: PSP4
+type: service
+target: local
+install: ai-connector worker --install
+repo: https://github.com/UlrichFrank/ai-connector
+icon: sparkles
+color: "#7d8fde"
+tags: [ai, llm, embeddings, mlx, ollama]
+stack: [go, mlx, python]
+vrepo: {format: generic, package: vector/ai-connector}
