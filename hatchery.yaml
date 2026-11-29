@@ -14,7 +14,7 @@ favicon: console/public/favicon.svg
 owner: {email: philipp.arndt@vector.com, name: Philipp Arndt}
 maintainers:
   - {email: ulrich.frank@vector.com, name: Ulrich Frank}
-team: PSP4
+team: PSP7.3
 type: service
 target: local
 install: ai-connector worker --install
