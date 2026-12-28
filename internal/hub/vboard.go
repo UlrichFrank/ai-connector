@@ -176,8 +176,9 @@ func (s *Server) advertise(routed []*node, models []fleetModel, conf storedConne
 	}
 	if a.Model == "" { // the default chat model
 		for _, m := range models {
-			// not Claude Code: it uses its owner's subscription, so a connector uses it only when chosen
-			if m.Kind == "chat" && m.Backend != "claude-code" && !strings.HasPrefix(m.ID, claudePrefix) && hereOn(m) {
+			// not Claude Code: it uses its owner's subscription, so a connector uses it only when chosen; not
+			// OpenRouter either: a board's text goes to a cloud only when someone chose that
+			if m.Kind == "chat" && m.Backend != "claude-code" && m.Backend != "openrouter" && !strings.HasPrefix(m.ID, claudePrefix) && hereOn(m) {
 				fm, ok = m, true
 				break
 			}

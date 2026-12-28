@@ -430,8 +430,8 @@ A connector: `{"id","kind":"vboard","name","url","board","enabled","models":{"cl
 * `board`: optional; with it the AI serves everyone on that board (the token needs "Can edit" there; a board token is
   bound to its board anyway).
 * `models`: catalogue ids or names as in `/v1/*` (`""` = the server's default: `MLXLAB_CLASSIFY_MODEL`,
-  `MLXLAB_EMBED_MODEL`, and for chat the first chat model a connected worker lists that is not Claude Code — a
-  `claude-code/*` model is used only when chosen). PATCH replaces the fields given.
+  `MLXLAB_EMBED_MODEL`, and for chat the first chat model a connected worker lists that is not Claude Code or
+  OpenRouter's — a `claude-code/*` or `openrouter/*` model is used only when chosen). PATCH replaces the fields given.
 * `agents` (phase 8b): what people can pick from in the chat panel of a vboard that knows agents, **in order**; `[]`
   (the default) = the chat model alone (`models.chat` or the server's default, as kind `model` whatever it is — how a
   connector answered before agents; vboard then lists it with the id `default`). An entry: `model` (catalogue id or
@@ -1317,7 +1317,7 @@ model, which may not exist yet.
   (`schtasks /Create … /SC ONLOGON`), and when Windows refuses that task (rights) the user's Run key
   (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`; it starts at the next login). The environment that says
   where the files and the models are (`PATH`, `MLXLAB_HOME`, `XDG_CONFIG_HOME`, `MLXLAB_STATE`, `MLXLAB_MODELS_FROM`,
-  `MLXLAB_RUNTIMES`, `HF_HOME`, `HF_HUB_CACHE`, `HF_TOKEN_PATH`, `CLAUDE_CONFIG_DIR`) is kept in the plist/unit; on
+  `MLXLAB_RUNTIMES`, `MLXLAB_OPENROUTER_MODELS`, `HF_HOME`, `HF_HUB_CACHE`, `HF_TOKEN_PATH`, `CLAUDE_CONFIG_DIR`) is kept in the plist/unit; on
   Windows the command carries it as `--env KEY=VALUE` per key (a flag of `vboard` that accepts only these keys and
   sets them before anything reads the environment; `PATH` not — the task has the user's own), quoted for the
   Windows command line. A command longer than `schtasks /TR` takes (261 characters) goes to the Run key at once.

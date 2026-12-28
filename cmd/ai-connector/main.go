@@ -337,6 +337,17 @@ func setup(root, own string) (*engine.Catalog, *jobs.Manager) {
 		go oa.Watch(context.Background(), 30*time.Second)
 		backends = append(backends, oa)
 	}
+	// OpenRouter's models (a cloud), when this worker has a key for it
+	if key, err := engine.OpenRouterKey(root); err != nil {
+		fmt.Fprintln(os.Stderr, "openrouter:", err)
+	} else if key != "" {
+		or := &engine.OpenRouterBackend{Catalog: cat, Key: key, Models: os.Getenv("MLXLAB_OPENROUTER_MODELS")}
+		if err := or.Discover(context.Background()); err != nil {
+			fmt.Fprintf(os.Stderr, "%v (tried again every 30 s)\n", err)
+		}
+		go or.Watch(context.Background(), 30*time.Second)
+		backends = append(backends, or)
+	}
 	// Claude Code, when it is installed here (internal/agents): its jobs run beside the queue
 	backends = append(backends, claudeBackend(root, own, cat))
 	mgr := jobs.New(cat, backends, own)
