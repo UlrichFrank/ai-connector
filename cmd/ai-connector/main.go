@@ -63,6 +63,9 @@ usage:
                                               this computer's AI for its apps (OpenCAD, scripts), no server, no vboard;
                                               --lan: other computers too, Bonjour and PIN linking (ai-connector local
                                               --help). ai-connector serve --standalone is the same.
+  ai-connector ui [--print]                   the console of the ai-connector local that runs here, signed in
+  ai-connector claude [--model NAME] [--print-env] [claude args…]
+                                              Claude Code on the model of the ai-connector local that runs here
 
 worker: the hub URL and the token come from the flags, $MLXLAB_HUB and $MLXLAB_WORKER_TOKEN, or worker.json
         (written when --hub and a token (flag or MLXLAB_WORKER_TOKEN) are given). The token is the hub's MLXLAB_WORKER_TOKEN.
@@ -102,6 +105,10 @@ func run() error {
 		return vboardCommand(args)
 	case cmd == "local":
 		return localCommand(args)
+	case cmd == "ui":
+		return uiCommand(args)
+	case cmd == "claude":
+		return claudeCommand(args)
 	case cmd == "serve":
 		if rest, ok := standaloneArgs(args); ok { // serve --standalone: the hub with auth and /v1 (local.go)
 			return localCommand(rest)
@@ -256,6 +263,10 @@ const appleSilicon = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
 // setup builds the catalogue, the backends and the job manager: the models, envs and libraries from root (the
 // config dir, shared), the jobs, prompts, approvals and Claude Code sessions in own (stateDir; root by default).
 func setup(root, own string) (*engine.Catalog, *jobs.Manager) {
+	// the user's only: the history, the prompts and the sessions are in there (a directory that is there keeps
+	// its mode)
+	_ = os.MkdirAll(root, 0o700)
+	_ = os.MkdirAll(own, 0o700)
 	engine.EndLeftovers(root) // servers of a worker that died, with their models in memory
 	srcs, _ := models.Sources(os.Getenv("MLXLAB_MODELS_FROM"), nil)
 	store := &models.Store{Dir: filepath.Join(root, "models"), Sources: srcs}
