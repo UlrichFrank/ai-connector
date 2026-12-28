@@ -336,7 +336,10 @@ func setup(root, own string) (*engine.Catalog, *jobs.Manager) {
 		kept = append(kept, b)
 	}
 	backends = kept
-	cat.Keep(func(m *engine.Model) bool { return runs[m.Backend] && engine.ModelRuns(m) })
+	// MLXLAB_BUILTIN=none: none of these, only what runs elsewhere (local runtimes, OpenRouter, Claude Code) — a small
+	// machine then never loads the embedder or the classifier for the server
+	builtin := os.Getenv("MLXLAB_BUILTIN") != "none"
+	cat.Keep(func(m *engine.Model) bool { return builtin && runs[m.Backend] && engine.ModelRuns(m) })
 	// local OpenAI-compatible servers (Ollama, LM Studio, llama.cpp, vLLM): their models, found now and every 30 s
 	rts, err := engine.ParseRuntimes(os.Getenv("MLXLAB_RUNTIMES"))
 	if err != nil {
