@@ -261,6 +261,14 @@ it with `kubectl -n ai-connector delete pvc ai-connector-data` to really start o
 - `.github/workflows/server-image.yml` — on a `server-v*` tag: the multi-arch image to Docker Hub
   (`:<version>` and `:latest`) and a GitHub release.
 
+## A worker in the cluster
+
+The Dockerfile's target `worker` is the worker program as an image of its own (`docker build --target worker`), for
+models that run elsewhere: it offers none of the built-in ones (`MLXLAB_BUILTIN=none`: no embedder, no classifier, so
+nothing is downloaded or held in memory) and looks for no local runtimes. With OpenRouter it needs
+`MLXLAB_HUB=http://<the server's service>:8080`, `MLXLAB_WORKER_TOKEN` (the server's shared token, from its Secret),
+`MLXLAB_OPENROUTER_KEY`, and an emptyDir at `/state`.
+
 ## One program on a Raspberry Pi
 
 Without Kubernetes, `ai-connector local --lan` is the server and its one worker in one process: enough for a Pi that
